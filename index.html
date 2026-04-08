@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia HiperFitness - São José do Rio Preto</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0,0,0,0.95);
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(255,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #ff0000;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255,0,0,0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(50,0,0,0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="%23ff0000" stroke-width="1" opacity="0.1"/></pattern></defs><rect width="1200" height="700" fill="%23000"/><rect width="1200" height="700" fill="url(%23grid)"/><circle fill="%23ff0000" opacity="0.3" cx="200" cy="200" r="100"/><circle fill="%23ff0000" opacity="0.2" cx="1000" cy="500" r="150"/></svg>');
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255,0,0,0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,0,0,0.2) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 0 #000, 0 0 20px rgba(255,0,0,0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 3px 3px 0 #000, 0 0 20px rgba(255,0,0,0.8); }
+            to { text-shadow: 3px 3px 0 #000, 0 0 30px rgba(255,0,0,1), 0 0 40px rgba(255,0,0,0.5); }
+        }
+
+        .rating {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255,215,0,0.8);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #fff;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255,0,0,0.5);
+            border: 2px solid #ff0000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,0,0,0.7);
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+        }
+
+        .info-section {
+            background: #111;
+        }
+
+        .about {
+            background: linear-gradient(135deg, #000 0%, #200 100%);
+        }
+
+        .reviews {
+            background: #111;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #ff0000, #ff6666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .info-grid, .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .info-card, .review-item {
+            background: rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,0,0,0.3);
+            text-align: center;
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover, .review-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255,0,0,0.1);
+            border-color: #ff0000;
+            box-shadow: 0 20px 40px rgba(255,0,0,0.3);
+        }
+
+        .info-card i {
+            font-size: 3.5rem;
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255,0,0,0.5);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .about-text strong {
+            color: #ff0000;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+        }
+
+        .about-image {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            height: 450px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 20px 60px rgba(255,0,0,0.5);
+        }
+
+        /* Reviews */
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-stars {
+            color: #ffd700;
+            font-size: 1.3rem;
+        }
+
+        .review-item p {
+            color: #ddd;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Social */
+        .social {
+            padding: 60px 0;
+            text-align: center;
+            background: #000;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 2.5rem;
+            transition: all 0.4s;
+            padding: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,0,0,0.5);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            background: #ff0000;
+            border-color: #ff0000;
+            transform: scale(1.2) rotate(360deg);
+            box-shadow: 0 0 30px rgba(255,0,0,0.8);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #999;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255,0,0,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+                letter-spacing: 2px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .info-grid, .review-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                gap: 2rem;
+            }
+
+            .social-links a {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+                HiperFitness
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#info">Info</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content container">
+            <h1>HiperFitness</h1>
+            <div class="rating">
+                <div class="stars">
+                    ★★★★★
+                </div>
+                <span>4.8 (82 avaliações)</span>
+            </div>
+            <a href="tel:+551732150917" class="cta-button">
+                <i class="fas fa-phone"></i> (17) 3215-0917
+            </a>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="info" class="info-section section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Informações</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Localização</h3>
+                    <p>Av. Gov. Adhemar P. de Barros, 2270<br><strong>Loja 2 - Vila Santa Cruz</strong><br>São José do Rio Preto - SP<br>15014-402</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Horário</h3>
+                    <p><strong>ABERTO AGORA</strong><br>Fecha 22:00<br><small>10h: Pouco movimento</small></p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Contato</h3>
+                    <p><strong>(17) 3215-0917</strong></p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-stopwatch"></i>
+                    <h3>Duração Média</h3>
+                    <p>45min - 1h30</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container">
+            <div class="section-header">
+                <h2>HiperFitness</h2>
+                <p>Aparelhagem articulada de última geração</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p><strong>"Faça valer, faça HIPERFITNESS!"</strong></p>
+                    <p>Espaço amplo e climatizado, estacionamento subsolo, aparelhos importados de última geração. Ambiente perfeito para seus treinos!</p>
+                    <ul style="margin-top: 2rem; padding-left: 2rem; color: #ccc;">
+                        <li>🏋️ Aparelhagem articulada</li>
+                        <li>❄️ Ambiente climatizado</li>
+                        <li>🚗 Estacionamento coberto</li>
+                        <li>📸 29+ fotos</li>
+                        <li>🏢 Unidade 02</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Avaliações</h2>
+                <p>4.8 estrelas • 82 reviews</p>
+            </div>
+            <div class="review-grid">
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="review-stars">★★★★★</div>
+                        <span>5 estrelas</span>
+                    </div>
+                    <p>"Aparelhos top e ambiente perfeito!"</p>
+                </div>
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="review-stars">★★★★☆</div>
+                        <span>4 estrelas</span>
+                    </div>
+                    <p>"Estacionamento e ar condicionado nota 10!"</p>
+                </div>
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="
